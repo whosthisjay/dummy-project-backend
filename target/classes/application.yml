@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Auto-creates database if it doesn't exist
+    url: ${DB_URL:jdbc:mysql://localhost:3306/user_management_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# JWT Configuration
+# Must be at least 256 bits (32 bytes) when Base64-decoded (or use a 32+ char secret)
+# Override JWT_SECRET in production/environment variables!
+jwt:
+  secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckp3dFRva2VuR2VuZXJhdGlvbjIwMjY=}
+  # Access token validity: 15 minutes (in milliseconds)
+  access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+  # Refresh token validity: 7 days (in milliseconds)
+  refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
